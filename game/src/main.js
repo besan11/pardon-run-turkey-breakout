@@ -499,4 +499,7 @@ export function startGame(canvas) {
 }
 
 const canvas = document.getElementById('game');
-if (canvas) startGame(canvas);
+if (canvas) {
+  const g = startGame(canvas);
+  window.__pardon = g.G; // debug hook for playtests (read-only state peek)
+}
