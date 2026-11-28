@@ -343,7 +343,13 @@ export function startGame(canvas) {
         case 'log': art.drawLog(c, it.x, VIEW.groundY); break;
         case 'net': c.strokeStyle = '#d9d9d9'; c.lineWidth = 2; c.beginPath(); c.arc(it.x, it.y, 20, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(it.x - 20, it.y); c.lineTo(it.x + 20, it.y); c.moveTo(it.x, it.y - 20); c.lineTo(it.x, it.y + 20); c.stroke(); break;
         case 'branch': c.strokeStyle = '#4a2f1a'; c.lineWidth = 10; c.beginPath(); c.moveTo(it.x - 30, it.y + 30); c.lineTo(it.x + 30, it.y - 10); c.stroke(); c.fillStyle = '#3d6b2f'; c.beginPath(); c.ellipse(it.x + 20, it.y - 8, 16, 8, 0, 0, Math.PI * 2); c.fill(); break;
-        case 'bucket': c.fillStyle = '#8a8a8a'; c.fillRect(it.x - 14, VIEW.groundY - 28, 28, 28); break;
+        case 'bucket': {
+          c.fillStyle = '#9a9a9a';
+          c.beginPath(); c.moveTo(it.x - 16, VIEW.groundY - 30); c.lineTo(it.x + 16, VIEW.groundY - 30); c.lineTo(it.x + 12, VIEW.groundY); c.lineTo(it.x - 12, VIEW.groundY); c.closePath(); c.fill();
+          c.strokeStyle = '#6a6a6a'; c.lineWidth = 3;
+          c.beginPath(); c.arc(it.x, VIEW.groundY - 30, 12, Math.PI, 0); c.stroke();
+          break;
+        }
         case 'crate': c.fillStyle = '#a67c52'; c.fillRect(it.x - 22, VIEW.groundY - 42, 44, 42); c.strokeStyle = '#6b4a2f'; c.lineWidth = 2; c.strokeRect(it.x - 22, VIEW.groundY - 42, 44, 42); break;
         case 'jar': c.fillStyle = '#7fb069'; c.beginPath(); c.ellipse(it.x, VIEW.groundY - 12, 14, 14, 0, 0, Math.PI * 2); c.fill(); break;
         case 'lantern': c.fillStyle = '#f4c542'; c.beginPath(); c.arc(it.x, VIEW.groundY - 40, 10, 0, Math.PI * 2); c.fill(); break;
@@ -441,6 +447,7 @@ export function startGame(canvas) {
     if (SHOT === 'map') { G.progress.unlocked = 4; G.progress.cleared = { 0: true, 1: true }; G.progress.best = { 0: 2450, 1: 3120 }; G.state = 'map'; return true; }
     if (SHOT === 'stealth') {
       startStage(1);
+      G.bannerT = 0;
       G.turkey.x = 560; G.turkey.hidden = true; G.turkey.hideT = 99;
       G.patroller.x = 820; G.patroller.dir = -1;
       G.turkey.corn = 3; G.score = 1240;
@@ -455,14 +462,16 @@ export function startGame(canvas) {
       // the densest kitchen moment: Tom mid-jump over a pot, knives falling,
       // oven blasting, cook lunging, farmer closing in, HUD full
       startStage(2);
-      G.turkey.y = VIEW.groundY - 150; G.turkey.vy = -300; G.turkey.grounded = false; G.turkey.squash = 1.2;
+      G.bannerT = 0; // the HUD already names the stage; keep the play field clear
+      G.turkey.y = VIEW.groundY - 90; G.turkey.vy = -200; G.turkey.grounded = false; G.turkey.squash = 1.15;
       G.turkey.corn = 12; G.score = 3120;
       G.world.distance = 320;
       G.world.items = [
         { kind: 'oven', x: 520, y: VIEW.groundY, t: 0, blastT: -0.2, blasting: true },
-        { kind: 'knife', x: 700, y: 120, t: 0, vy: 520, rot: 0.3 },
-        { kind: 'knife', x: 850, y: 40, t: 0, vy: 520, rot: -0.2 },
-        { kind: 'pot', x: 980, y: VIEW.groundY, t: 0 },
+        { kind: 'knife', x: 700, y: 210, t: 0, vy: 520, rot: 0.3 },
+        { kind: 'knife', x: 850, y: 300, t: 0, vy: 520, rot: -0.2 },
+        { kind: 'knife', x: 1000, y: 250, t: 0, vy: 520, rot: 0.1 },
+        { kind: 'pot', x: 900, y: VIEW.groundY, t: 0 },
         { kind: 'corn', x: 620, y: VIEW.groundY - 120, t: 0 },
         { kind: 'corn', x: 660, y: VIEW.groundY - 120, t: 0 },
         { kind: 'corn', x: 1120, y: VIEW.groundY - 90, t: 0 },
@@ -470,7 +479,6 @@ export function startGame(canvas) {
       ];
       G.chaser.gap = 55; G.chaser.lunge = 0.6;
       G.cook.x = 1150; G.cook.lunge = 0.4;
-      G.bannerT = 2.0;
       return true;
     }
     return false;

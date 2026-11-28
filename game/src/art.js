@@ -24,7 +24,7 @@ export function drawTurkey(c, x, y, t, opts) {
   const legSwing = Math.sin(run * 14) * (o.moving ? 9 : 0);
   c.save();
   c.translate(x, y);
-  if (hidden) c.globalAlpha = 0.25;
+  if (hidden) c.globalAlpha = 0.45;
   if (slide) { c.translate(0, 14); c.scale(1.25, 0.62); }
   else c.scale(1, squish);
   // fanned tail feathers

@@ -29,7 +29,7 @@ export const STAGES = [
     speed: 300, speedMax: 460, ramp: 0.35,
     sky: 'skyFarm', hazards: ['fence', 'haybale', 'gate', 'puddle'],
     pickups: ['corn', 'corn', 'feather'],
-    farmerMode: 'chase', gapStart: 70, gapDrain: 6,
+    farmerMode: 'chase', gapStart: 70, gapDrain: 4, // fair: corn buys time back
   },
   {
     id: 2, key: 'henhouse', name: 'HENHOUSE HIDE', verb: 'HIDE',
@@ -48,7 +48,7 @@ export const STAGES = [
     speed: 320, speedMax: 500, ramp: 0.45,
     sky: 'skyKitchen', hazards: ['knife', 'oven', 'pot', 'cleaver'],
     pickups: ['corn', 'corn', 'feather', 'heart'],
-    farmerMode: 'chase', gapStart: 70, gapDrain: 7,
+    farmerMode: 'chase', gapStart: 70, gapDrain: 5, // kitchen presses harder than the farmyard
   },
   {
     id: 4, key: 'pantry', name: 'PANTRY SCRAMBLE', verb: 'COLLECT',
@@ -67,7 +67,7 @@ export const STAGES = [
     speed: 360, speedMax: 560, ramp: 0.5,
     sky: 'skyForest', hazards: ['snare', 'log', 'net', 'branch'],
     pickups: ['corn', 'feather', 'heart'],
-    farmerMode: 'corner', gapStart: 80, gapDrain: 8,
+    farmerMode: 'corner', gapStart: 80, gapDrain: 6, // the finale is the hardest chase
   },
 ];
 
